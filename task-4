@@ -1,0 +1,62 @@
+-- ✅ Task 4: Aggregate Functions and Grouping
+-- 🚀 Created for SQL Developer Internship
+
+-- 📌 Step 1: Create a sample table
+CREATE TABLE employees (
+    id INTEGER PRIMARY KEY,
+    name TEXT,
+    department TEXT,
+    salary REAL,
+    age INTEGER
+);
+
+-- 📌 Step 2: Insert sample data
+INSERT INTO employees (id, name, department, salary, age) VALUES
+(1, 'Alice', 'HR', 50000, 28),
+(2, 'Bob', 'Finance', 70000, 32),
+(3, 'Charlie', 'HR', 55000, 26),
+(4, 'David', 'Finance', 80000, 40),
+(5, 'Eva', 'IT', 90000, 30),
+(6, 'Frank', 'IT', 95000, 35),
+(7, 'Grace', 'HR', 60000, 31),
+(8, 'Hannah', 'Finance', 75000, 29),
+(9, 'Ivan', 'IT', 88000, 27),
+(10, 'Jack', 'Finance', 72000, 33);
+
+-- 📊 Step 3: SQL Queries
+
+-- ⿡ Total salary paid in each department
+SELECT department, SUM(salary) AS total_salary
+FROM employees
+GROUP BY department;
+
+-- ⿢ Average age in each department
+SELECT department, AVG(age) AS average_age
+FROM employees
+GROUP BY department;
+
+-- ⿣ Count of employees in each department
+SELECT department, COUNT(*) AS total_employees
+FROM employees
+GROUP BY department;
+
+-- ⿤ Departments with more than 2 employees
+SELECT department, COUNT(*) AS total_employees
+FROM employees
+GROUP BY department
+HAVING COUNT(*) > 2;
+
+-- ⿥ Highest salary in each department
+SELECT department, MAX(salary) AS highest_salary
+FROM employees
+GROUP BY department;
+
+-- ⿦ Count of distinct departments
+SELECT COUNT(DISTINCT department) AS unique_departments
+FROM employees;
+
+-- ⿧ Average salary rounded to 2 decimal places
+SELECT ROUND(AVG(salary), 2) AS avg_salary_rounded
+FROM employees;
+
+-- 📝 End of Task 4 SQL
